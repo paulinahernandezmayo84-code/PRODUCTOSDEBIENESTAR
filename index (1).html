@@ -1,0 +1,548 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="WPP: productos de bienestar y una oportunidad de emprendimiento con acompañamiento personalizado. Conoce las opciones y comienza hoy.">
+  <meta name="theme-color" content="#1f9d78">
+  <title>WPP | Bienestar y Emprendimiento</title>
+  <style>
+    :root{
+      --green:#1f9d78;
+      --green-dark:#15765b;
+      --green-soft:#e9f8f2;
+      --sky:#dff4fb;
+      --sky-strong:#62c8df;
+      --cream:#fffdf8;
+      --text:#18352e;
+      --muted:#5d716b;
+      --white:#fff;
+      --line:#dcebe6;
+      --shadow:0 18px 50px rgba(25,94,75,.12);
+      --radius:24px;
+    }
+    *{box-sizing:border-box}
+    html{scroll-behavior:smooth}
+    body{
+      margin:0;
+      font-family:Inter,ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+      color:var(--text);
+      background:var(--cream);
+      line-height:1.6;
+    }
+    a{text-decoration:none;color:inherit}
+    img{max-width:100%;display:block}
+    .container{width:min(1120px,92%);margin:auto}
+    .topbar{
+      background:var(--green-dark);
+      color:#fff;
+      text-align:center;
+      padding:9px 16px;
+      font-size:.9rem;
+    }
+    header{
+      position:sticky;top:0;z-index:50;
+      background:rgba(255,253,248,.94);
+      backdrop-filter:blur(12px);
+      border-bottom:1px solid rgba(220,235,230,.8);
+    }
+    .nav{
+      min-height:72px;display:flex;align-items:center;justify-content:space-between;gap:24px;
+    }
+    .logo{
+      font-size:1.65rem;font-weight:900;letter-spacing:.08em;color:var(--green-dark);
+    }
+    nav{display:flex;align-items:center;gap:24px;font-size:.95rem}
+    nav a:hover{color:var(--green)}
+    .nav-cta{
+      padding:11px 18px;border-radius:999px;background:var(--green);color:#fff;font-weight:800;
+    }
+    .hero{
+      overflow:hidden;
+      background:
+        radial-gradient(circle at 85% 20%,rgba(98,200,223,.25),transparent 28%),
+        radial-gradient(circle at 15% 10%,rgba(31,157,120,.12),transparent 32%),
+        linear-gradient(135deg,#fffdf8 0%,#effaf6 52%,#e8f7fb 100%);
+      padding:82px 0 70px;
+    }
+    .hero-grid{display:grid;grid-template-columns:1.08fr .92fr;gap:56px;align-items:center}
+    .eyebrow{
+      display:inline-flex;gap:8px;align-items:center;
+      background:var(--green-soft);color:var(--green-dark);
+      border:1px solid #c9ecdf;padding:8px 13px;border-radius:999px;
+      font-size:.82rem;font-weight:800;margin-bottom:18px;
+    }
+    h1{
+      font-size:clamp(2.5rem,6vw,4.8rem);
+      line-height:1.02;letter-spacing:-.045em;margin:0 0 22px;
+    }
+    .hero h1 span{color:var(--green)}
+    .hero-copy{font-size:1.15rem;color:var(--muted);max-width:650px;margin-bottom:28px}
+    .actions{display:flex;flex-wrap:wrap;gap:12px}
+    .btn{
+      display:inline-flex;align-items:center;justify-content:center;
+      min-height:52px;padding:0 22px;border-radius:14px;font-weight:850;
+      border:1px solid transparent;transition:.2s transform,.2s box-shadow;
+    }
+    .btn:hover{transform:translateY(-2px);box-shadow:0 10px 25px rgba(25,94,75,.14)}
+    .btn-primary{background:var(--green);color:#fff}
+    .btn-secondary{background:#fff;color:var(--green-dark);border-color:#bfe4d7}
+    .trust{display:flex;gap:16px;flex-wrap:wrap;margin-top:22px;color:#59716a;font-size:.88rem}
+    .trust span{display:flex;align-items:center;gap:6px}
+    .hero-card{
+      min-height:500px;border-radius:36px;position:relative;overflow:hidden;
+      background:linear-gradient(145deg,#bdeee1,#dff6fb 55%,#fff);
+      box-shadow:var(--shadow);border:1px solid #d2eee7;
+      display:flex;align-items:flex-end;padding:28px;
+    }
+    .hero-orb{position:absolute;width:280px;height:280px;border-radius:50%;background:rgba(255,255,255,.5);top:-70px;right:-55px}
+    .hero-person{
+      position:absolute;inset:55px 25px 0;
+      border-radius:32px;
+      background:linear-gradient(180deg,rgba(255,255,255,.35),rgba(31,157,120,.12));
+    }
+    .hero-message{
+      position:relative;z-index:2;background:rgba(255,255,255,.9);
+      border:1px solid rgba(255,255,255,.9);padding:20px;border-radius:20px;
+      max-width:330px;box-shadow:0 15px 35px rgba(0,0,0,.08);
+    }
+    .hero-message strong{display:block;font-size:1.2rem}
+    section{padding:86px 0}
+    .section-head{max-width:700px;margin:0 auto 42px;text-align:center}
+    .section-head h2{font-size:clamp(2rem,4vw,3rem);line-height:1.08;margin:0 0 14px;letter-spacing:-.035em}
+    .section-head p{color:var(--muted);margin:0}
+    .problem{background:#fff}
+    .cards{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+    .card{
+      background:#fff;border:1px solid var(--line);border-radius:var(--radius);
+      padding:26px;box-shadow:0 10px 35px rgba(25,94,75,.06);
+    }
+    .icon{
+      width:48px;height:48px;border-radius:15px;display:grid;place-items:center;
+      background:var(--green-soft);color:var(--green-dark);font-weight:900;font-size:1.25rem;margin-bottom:17px;
+    }
+    .card h3{margin:0 0 8px;font-size:1.2rem}
+    .card p{margin:0;color:var(--muted)}
+    .routes{background:linear-gradient(180deg,#f2fbf7,#fff)}
+    .route-grid{display:grid;grid-template-columns:1fr 1fr;gap:24px}
+    .route{
+      padding:36px;border-radius:30px;border:1px solid var(--line);background:#fff;box-shadow:var(--shadow);
+    }
+    .route.buy{background:linear-gradient(145deg,#fff,#eefaf6)}
+    .route.business{background:linear-gradient(145deg,#fff,#eaf8fc)}
+    .route .tag{font-size:.78rem;font-weight:900;text-transform:uppercase;letter-spacing:.08em;color:var(--green-dark)}
+    .route h3{font-size:2rem;line-height:1.1;margin:10px 0 12px}
+    .route p{color:var(--muted)}
+    .route ul{padding-left:20px;color:var(--muted)}
+    .route li{margin:8px 0}
+    .products{background:#fff}
+    .product-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+    .product{
+      overflow:hidden;border:1px solid var(--line);border-radius:24px;background:#fff;
+      box-shadow:0 10px 35px rgba(25,94,75,.06);
+    }
+    .product-visual{
+      height:220px;background:linear-gradient(135deg,#d9f5ed,#dff4fb);
+      display:grid;place-items:center;color:var(--green-dark);font-weight:900;font-size:1.5rem;
+    }
+    .product-body{padding:22px}
+    .price{font-size:1.6rem;font-weight:900;color:var(--green-dark);margin:12px 0}
+    .placeholder{font-size:.82rem;color:#71847e;background:#f5f8f7;padding:7px 10px;border-radius:9px;display:inline-block}
+    .how{background:#f8fcfa}
+    .steps{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
+    .step{text-align:center}
+    .number{
+      width:54px;height:54px;border-radius:50%;display:grid;place-items:center;margin:0 auto 15px;
+      background:var(--green);color:#fff;font-weight:900;font-size:1.1rem;
+    }
+    .step h3{margin:0 0 7px}.step p{color:var(--muted);margin:0}
+    .support{background:linear-gradient(135deg,#dff6ef,#e8f8fc)}
+    .support-box{display:grid;grid-template-columns:1fr 1fr;gap:45px;align-items:center}
+    .support-box h2{font-size:clamp(2rem,4vw,3.2rem);line-height:1.08;margin:0 0 15px}
+    .support-box p{color:var(--muted)}
+    .quote{
+      background:#fff;border-radius:28px;padding:32px;box-shadow:var(--shadow);
+      border:1px solid #dcebe6;
+    }
+    .quote-mark{font-size:3rem;line-height:.7;color:var(--green)}
+    .quote p{font-size:1.08rem;color:var(--text)}
+    .quote small{color:var(--muted)}
+    .faq{background:#fff}
+    details{
+      border:1px solid var(--line);border-radius:16px;padding:18px 20px;margin:12px 0;background:#fff;
+    }
+    summary{cursor:pointer;font-weight:800}
+    details p{color:var(--muted);margin:14px 0 0}
+    .form-section{background:linear-gradient(180deg,#effaf6,#fff)}
+    .form-wrap{display:grid;grid-template-columns:.8fr 1.2fr;gap:35px;align-items:start}
+    .lead-box{padding:15px 0}
+    .lead-box h2{font-size:2.5rem;line-height:1.1;margin:0 0 15px}
+    .lead-box p{color:var(--muted)}
+    form{
+      background:#fff;padding:28px;border-radius:26px;border:1px solid var(--line);box-shadow:var(--shadow);
+    }
+    .field{margin-bottom:15px}
+    label{display:block;font-weight:750;margin-bottom:7px;font-size:.92rem}
+    input,select,textarea{
+      width:100%;padding:14px 15px;border:1px solid #cfe2dc;border-radius:12px;
+      font:inherit;background:#fbfefd;color:var(--text);outline:none;
+    }
+    input:focus,select:focus,textarea:focus{border-color:var(--green);box-shadow:0 0 0 4px rgba(31,157,120,.1)}
+    textarea{min-height:105px;resize:vertical}
+    .check{display:flex;gap:9px;align-items:flex-start;font-size:.82rem;color:var(--muted);margin:12px 0 18px}
+    .check input{width:auto;margin-top:4px}
+    .form-note{font-size:.78rem;color:#73857f;margin-top:10px}
+    .final{
+      padding:80px 0;background:var(--green-dark);color:#fff;text-align:center;
+    }
+    .final h2{font-size:clamp(2.2rem,5vw,3.7rem);line-height:1.05;margin:0 0 15px}
+    .final p{max-width:650px;margin:0 auto 25px;color:#d9eee7}
+    .final .btn-secondary{background:#fff;border:0}
+    footer{background:#0e5543;color:#d4ebe4;padding:30px 0}
+    .footer-inner{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;font-size:.88rem}
+    .whatsapp{
+      position:fixed;right:20px;bottom:20px;z-index:100;
+      width:58px;height:58px;border-radius:50%;display:grid;place-items:center;
+      background:#20c76a;color:#fff;font-weight:900;box-shadow:0 12px 28px rgba(0,0,0,.2);
+      border:4px solid #fff;font-size:1.25rem;
+    }
+    .mini-cta{
+      display:inline-flex;margin-top:17px;color:var(--green-dark);font-weight:850;
+    }
+    @media(max-width:900px){
+      nav{display:none}
+      .hero-grid,.support-box,.form-wrap{grid-template-columns:1fr}
+      .hero{padding:55px 0}
+      .hero-card{min-height:390px}
+      .cards,.product-grid{grid-template-columns:1fr 1fr}
+      .steps{grid-template-columns:1fr 1fr}
+    }
+    @media(max-width:620px){
+      .container{width:min(94%,560px)}
+      section{padding:64px 0}
+      .hero-grid{gap:32px}
+      .hero-card{min-height:330px;border-radius:26px}
+      .cards,.product-grid,.route-grid,.steps{grid-template-columns:1fr}
+      .actions{flex-direction:column}
+      .btn{width:100%}
+      .trust{display:block}
+      .trust span{margin:8px 0}
+      .support-box h2,.lead-box h2{font-size:2.15rem}
+      .whatsapp{right:15px;bottom:15px}
+    }
+  </style>
+</head>
+<body>
+
+  <div class="topbar">WPP · Bienestar + acompañamiento + oportunidad de emprendimiento</div>
+
+  <header>
+    <div class="container nav">
+      <a class="logo" href="#inicio">WPP</a>
+      <nav>
+        <a href="#bienestar">Bienestar</a>
+        <a href="#productos">Productos</a>
+        <a href="#emprendimiento">Emprendimiento</a>
+        <a href="#faq">Preguntas</a>
+        <a class="nav-cta" href="#formulario">Comienza ya</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero" id="inicio">
+      <div class="container hero-grid">
+        <div>
+          <div class="eyebrow">🌿 Bienestar · Emprendimiento · Acompañamiento</div>
+          <h1>Tu bienestar puede ser el comienzo de <span>algo nuevo.</span></h1>
+          <p class="hero-copy">
+            Conoce productos de bienestar y, si buscas una alternativa para emprender,
+            descubre una oportunidad acompañada paso a paso.
+          </p>
+          <div class="actions">
+            <a class="btn btn-primary" href="#productos">Quiero mejorar mi bienestar</a>
+            <a class="btn btn-secondary" href="#emprendimiento">Quiero emprender</a>
+          </div>
+          <div class="trust">
+            <span>✓ Atención personalizada</span>
+            <span>✓ Información clara</span>
+            <span>✓ Sin promesas garantizadas</span>
+          </div>
+        </div>
+
+        <div class="hero-card" aria-label="Espacio para fotografía principal">
+          <div class="hero-orb"></div>
+          <div class="hero-person"></div>
+          <div class="hero-message">
+            <strong>Comienza ya.</strong>
+            <span>Encuentra la opción que mejor se adapte a lo que estás buscando.</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="problem" id="bienestar">
+      <div class="container">
+        <div class="section-head">
+          <h2>¿Qué estás buscando hoy?</h2>
+          <p>WPP nace para acompañarte según tu objetivo, sin complicar el camino.</p>
+        </div>
+        <div class="cards">
+          <article class="card">
+            <div class="icon">⚡</div>
+            <h3>Más bienestar</h3>
+            <p>Conoce opciones de productos de bienestar y recibe orientación para elegir.</p>
+          </article>
+          <article class="card">
+            <div class="icon">⏱</div>
+            <h3>Optimizar tu tiempo</h3>
+            <p>Explora una alternativa que pueda integrarse a tu realidad y a tus objetivos.</p>
+          </article>
+          <article class="card">
+            <div class="icon">↗</div>
+            <h3>Empezar a emprender</h3>
+            <p>Conoce el modelo de negocio y desarrolla habilidades con acompañamiento.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="routes">
+      <div class="container">
+        <div class="section-head">
+          <h2>Dos caminos. Un mismo acompañamiento.</h2>
+          <p>Elige la ruta que representa mejor lo que necesitas ahora.</p>
+        </div>
+        <div class="route-grid">
+          <article class="route buy">
+            <span class="tag">Ruta 01 · Bienestar</span>
+            <h3>Quiero mejorar mi bienestar</h3>
+            <p>Conoce nuestros productos, revisa la información disponible y conversa con nosotros antes de decidir.</p>
+            <ul>
+              <li>Productos de bienestar</li>
+              <li>Orientación personalizada</li>
+              <li>Información clara antes de comprar</li>
+            </ul>
+            <a class="btn btn-primary" href="#productos">Ver productos</a>
+          </article>
+
+          <article class="route business" id="emprendimiento">
+            <span class="tag">Ruta 02 · Emprendimiento</span>
+            <h3>Quiero emprender</h3>
+            <p>Conoce una oportunidad basada en redes de mercadeo, desarrollo de habilidades y acompañamiento.</p>
+            <ul>
+              <li>Modelo de redes de mercadeo</li>
+              <li>Desarrollo de habilidades</li>
+              <li>Acompañamiento personalizado</li>
+            </ul>
+            <a class="btn btn-secondary" href="#formulario">Quiero información</a>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="products" id="productos">
+      <div class="container">
+        <div class="section-head">
+          <h2>Productos de bienestar</h2>
+          <p>Espacio preparado para presentar el catálogo real de WPP con información y precios verificados.</p>
+        </div>
+
+        <div class="product-grid">
+          <article class="product">
+            <div class="product-visual">Producto 01</div>
+            <div class="product-body">
+              <h3>[Nombre real del producto]</h3>
+              <p>Descripción breve basada únicamente en información oficial del producto.</p>
+              <div class="price">[PRECIO REAL]</div>
+              <span class="placeholder">Reemplazar antes de publicar</span>
+              <a class="mini-cta" href="#formulario">Quiero información →</a>
+            </div>
+          </article>
+
+          <article class="product">
+            <div class="product-visual">Producto 02</div>
+            <div class="product-body">
+              <h3>[Nombre real del producto]</h3>
+              <p>Descripción breve basada únicamente en información oficial del producto.</p>
+              <div class="price">[PRECIO REAL]</div>
+              <span class="placeholder">Reemplazar antes de publicar</span>
+              <a class="mini-cta" href="#formulario">Quiero información →</a>
+            </div>
+          </article>
+
+          <article class="product">
+            <div class="product-visual">Producto 03</div>
+            <div class="product-body">
+              <h3>[Nombre real del producto]</h3>
+              <p>Descripción breve basada únicamente en información oficial del producto.</p>
+              <div class="price">[PRECIO REAL]</div>
+              <span class="placeholder">Reemplazar antes de publicar</span>
+              <a class="mini-cta" href="#formulario">Quiero información →</a>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="how">
+      <div class="container">
+        <div class="section-head">
+          <h2>¿Cómo comenzar?</h2>
+          <p>Un proceso sencillo para pasar de la curiosidad a una conversación.</p>
+        </div>
+        <div class="steps">
+          <div class="step"><div class="number">1</div><h3>Elige tu objetivo</h3><p>Bienestar, compra o emprendimiento.</p></div>
+          <div class="step"><div class="number">2</div><h3>Cuéntanos</h3><p>Completa el formulario o escríbenos.</p></div>
+          <div class="step"><div class="number">3</div><h3>Recibe orientación</h3><p>Conoce las alternativas disponibles.</p></div>
+          <div class="step"><div class="number">4</div><h3>Comienza</h3><p>Toma tu decisión con información clara.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="support">
+      <div class="container support-box">
+        <div>
+          <div class="eyebrow">💚 Diferenciador WPP</div>
+          <h2>No tienes que descubrirlo todo por tu cuenta.</h2>
+          <p>
+            El acompañamiento y la personalización son parte central de la experiencia WPP.
+            La idea es entender primero qué buscas y después orientarte hacia la opción correspondiente.
+          </p>
+          <a class="btn btn-primary" href="#formulario">Hablar con WPP</a>
+        </div>
+        <div class="quote">
+          <div class="quote-mark">“</div>
+          <p>[Aquí se incorporará la historia/testimonio real de la persona detrás de WPP.]</p>
+          <small>Espacio reservado para testimonio auténtico.</small>
+        </div>
+      </div>
+    </section>
+
+    <section class="faq" id="faq">
+      <div class="container">
+        <div class="section-head">
+          <h2>Preguntas frecuentes</h2>
+          <p>Respuestas claras para reducir dudas antes de dar el siguiente paso.</p>
+        </div>
+
+        <details>
+          <summary>¿WPP vende productos de bienestar?</summary>
+          <p>Sí. WPP ofrece productos de bienestar. La información específica de cada producto debe incorporarse según sus características oficiales verificadas.</p>
+        </details>
+        <details>
+          <summary>¿También puedo conocer la oportunidad de emprendimiento?</summary>
+          <p>Sí. Existe una ruta independiente para quienes desean conocer el modelo de redes de mercadeo, desarrollar habilidades y recibir acompañamiento.</p>
+        </details>
+        <details>
+          <summary>¿Necesito experiencia para comenzar?</summary>
+          <p>La landing no establece requisitos que no hayan sido confirmados. Puedes solicitar información para conocer el proceso y evaluar si es adecuado para ti.</p>
+        </details>
+        <details>
+          <summary>¿Cuánto puedo ganar emprendiendo?</summary>
+          <p>No se prometen ingresos determinados. Los resultados pueden depender de factores como aprendizaje, esfuerzo, ejecución y condiciones del modelo comercial.</p>
+        </details>
+        <details>
+          <summary>¿Los productos garantizan resultados de salud?</summary>
+          <p>No. WPP no debe presentar afirmaciones médicas, terapéuticas o resultados clínicos que no estén debidamente respaldados y autorizados para su comunicación.</p>
+        </details>
+        <details>
+          <summary>¿Puedo hablar directamente con alguien?</summary>
+          <p>Sí. Puedes contactar a WPP por WhatsApp para recibir orientación.</p>
+        </details>
+      </div>
+    </section>
+
+    <section class="form-section" id="formulario">
+      <div class="container form-wrap">
+        <div class="lead-box">
+          <div class="eyebrow">📩 Da el primer paso</div>
+          <h2>Cuéntanos qué estás buscando.</h2>
+          <p>
+            Así podremos entender si estás interesado principalmente en bienestar,
+            compra, emprendimiento o simplemente quieres recibir información.
+          </p>
+          <p><strong>También puedes escribirnos directamente por WhatsApp.</strong></p>
+        </div>
+
+        <form id="leadForm">
+          <div class="field">
+            <label for="name">Nombre *</label>
+            <input id="name" name="name" type="text" required placeholder="Tu nombre">
+          </div>
+
+          <div class="field">
+            <label for="phone">WhatsApp *</label>
+            <input id="phone" name="phone" type="tel" required placeholder="+56 9 ...">
+          </div>
+
+          <div class="field">
+            <label for="interest">¿Qué te interesa? *</label>
+            <select id="interest" name="interest" required>
+              <option value="">Selecciona una opción</option>
+              <option>Bienestar</option>
+              <option>Compra de productos</option>
+              <option>Emprendimiento</option>
+              <option>Información general</option>
+            </select>
+          </div>
+
+          <div class="field">
+            <label for="message">¿Qué te gustaría conocer?</label>
+            <textarea id="message" name="message" placeholder="Cuéntanos brevemente..."></textarea>
+          </div>
+
+          <label class="check">
+            <input type="checkbox" required>
+            <span>Acepto ser contactado/a para recibir información relacionada con mi solicitud.</span>
+          </label>
+
+          <button class="btn btn-primary" type="submit" style="width:100%">Quiero recibir información</button>
+          <div class="form-note">No compartas información sensible. Este formulario es un prototipo y debe conectarse a tu sistema real antes de publicar.</div>
+        </form>
+      </div>
+    </section>
+
+    <section class="final">
+      <div class="container">
+        <h2>Comienza ya. Emprende ahora.</h2>
+        <p>Elige el camino que más se acerca a lo que estás buscando y conversemos.</p>
+        <div class="actions" style="justify-content:center">
+          <a class="btn btn-secondary" href="#productos">Ver productos</a>
+          <a class="btn btn-primary" style="background:#15765b" href="#formulario">Quiero emprender</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <a class="whatsapp" href="https://wa.me/56991291358?text=Hola%20WPP%2C%20quiero%20recibir%20informaci%C3%B3n." target="_blank" rel="noopener" aria-label="Contactar por WhatsApp">WA</a>
+
+  <footer>
+    <div class="container footer-inner">
+      <span>© 2026 WPP. Todos los derechos reservados.</span>
+      <span>Bienestar · Emprendimiento · Acompañamiento</span>
+    </div>
+  </footer>
+
+  <script>
+    document.getElementById("leadForm").addEventListener("submit", function(e){
+      e.preventDefault();
+
+      const name = document.getElementById("name").value.trim();
+      const interest = document.getElementById("interest").value;
+      const message = document.getElementById("message").value.trim();
+
+      const text =
+        "Hola WPP, soy " + name +
+        ". Me interesa: " + interest +
+        (message ? ". " + message : ".") +
+        " Quiero recibir información.";
+
+      window.open(
+        "https://wa.me/56991291358?text=" + encodeURIComponent(text),
+        "_blank"
+      );
+    });
+  </script>
+</body>
+</html>
